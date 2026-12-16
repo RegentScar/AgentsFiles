@@ -9,9 +9,29 @@ Use the Obsidian vault as the primary knowledge base.
 
 Read `Home` first, then use the vault to find or manage the relevant work knowledge.
 
-## Access: Obsidian CLI (not the MCP server)
+## Access: CLI for structure, files for content
 
-Access the vault through the official **Obsidian CLI** via the shell tool. Always call it as `obsidian.com`, never as bare `obsidian`.
+Vault folder: `C:\Users\marco.haydn\OneDrive - Datalynx Group AG\Dokumente\Second Brain` (confirm with `obsidian.com vault` if it seems wrong).
+
+Use the right path for each job:
+
+| Job | Use |
+|---|---|
+| Move or rename notes/folders | **CLI only** (`move`, `rename`): Obsidian updates wikilinks. Never move or rename vault files with the shell or file tools, which breaks links. |
+| Links, backlinks, orphans, unresolved links | CLI (Obsidian's index) |
+| Vault-wide tasks, tags, properties | CLI with `format=json` |
+| Setting/removing a single property | CLI `property:set` / `property:remove` (or edit the frontmatter directly when already editing the note) |
+| Templates, daily notes | CLI (applies Obsidian's settings) |
+| Delete | CLI `delete` (goes to trash) — confirm with the user first |
+| Reading notes, full-text search | File tools directly (Read, Grep, Glob) — faster, works without Obsidian running. CLI `search` is fine too. |
+| Editing existing note content | File tools directly (Edit): targeted replacements instead of append/overwrite. |
+| Creating notes with real content | File tools directly (Write): avoids shell escaping of long text. Use the CLI `create` only when a `template=` is needed. |
+
+Obsidian picks up external file edits automatically. Follow the vault's metadata schema (`99 System/AI/Metadata Schema.md`) for frontmatter, and update `updated:` on meaningful edits.
+
+## Obsidian CLI
+
+Call the official **Obsidian CLI** via the shell tool. Always call it as `obsidian.com`, never as bare `obsidian`. It needs the Obsidian app; if a command fails because Obsidian is not running, say so instead of falling back to moving files by hand.
 
 Run `obsidian.com help` (or `obsidian.com help <command>`) when unsure about a command or its options.
 
@@ -39,5 +59,3 @@ Run `obsidian.com help` (or `obsidian.com help <command>`) when unsure about a c
 | Daily note | `obsidian.com daily:read`, `obsidian.com daily:append content="…"` |
 | Templates | `obsidian.com templates`, `obsidian.com template:read name=<name>` |
 | Delete | `obsidian.com delete file=<name>` (goes to trash; `permanent` skips it) — confirm with the user first |
-
-Check exact option names with `obsidian.com help <command>` before using a command for the first time (e.g. `move`, `property:set`).
